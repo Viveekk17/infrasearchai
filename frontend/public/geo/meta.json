@@ -1,0 +1,68 @@
+{
+ "details": {
+  "satpur": {
+   "cx": -5.2616,
+   "cz": -1.2664,
+   "h": 2.2,
+   "grid": 161
+  },
+  "ambad": {
+   "cx": -4.5257,
+   "cz": 3.6839,
+   "h": 2.2,
+   "grid": 161
+  },
+  "sinnar": {
+   "cx": 15.8797,
+   "cz": 9.1251,
+   "h": 2.2,
+   "grid": 161
+  },
+  "gangapur": {
+   "cx": -2.1951,
+   "cz": -2.044,
+   "h": 2.2,
+   "grid": 161
+  },
+  "nroad": {
+   "cx": 4.7652,
+   "cz": 4.5987,
+   "h": 2.2,
+   "grid": 161
+  },
+  "indiranagar": {
+   "cx": 0.0,
+   "cz": 2.3208,
+   "h": 2.2,
+   "grid": 161
+  },
+  "ranenagar": {
+   "cx": -0.9406,
+   "cz": 3.2034,
+   "h": 2.2,
+   "grid": 161
+  }
+ },
+ "lon0": 73.79,
+ "lat0": 19.995,
+ "kx": 104.60990470314803,
+ "kz": 110.57,
+ "r0": 9.0,
+ "sq": 0.5,
+ "sk": 0.9,
+ "base": 560.0,
+ "exag": 2.6,
+ "bexag": 3.0,
+ "grid": {
+  "xmin": -24.0,
+  "xmax": 26.0,
+  "zmin": -21.0,
+  "zmax": 23.0,
+  "nx": 361,
+  "nz": 317
+ },
+ "core": 11.0,
+ "buildings": 22847,
+ "trees": 26000,
+ "attribution": "Elevation: AWS Terrain Tiles (SRTM, Mapzen). Map data \u00a9 OpenStreetMap contributors (ODbL)."
+}
