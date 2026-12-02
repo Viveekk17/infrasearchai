@@ -83,12 +83,12 @@ function Shell() {
     ...(zones ?? []).map((z) => ({ id: `v-${z.id}`, label: `Value a property in ${z.name}`, group: "Valuate", icon: "valuate", keywords: z.name_mr, run: () => go("valuate", z.id) })),
     { id: "lang", label: lang === "en" ? "Switch to मराठी" : "Switch to English", group: "Language", icon: "spark", keywords: "marathi language", run: () => setLang(lang === "en" ? "mr" : "en") },
     { id: "theme", label: theme === "light" ? "Switch to dark theme" : "Switch to light theme", group: "Appearance", icon: theme === "light" ? "moon" : "sun", keywords: "theme dark light mode", run: () => setTheme(theme === "light" ? "dark" : "light") },
-    { id: "key", label: "Add or change API key", group: "Settings", icon: "key", keywords: "claude anthropic ai", run: () => go("settings") },
+    { id: "key", label: "Add or change API key", group: "Settings", icon: "key", keywords: "gemini google ai key", run: () => go("settings") },
   ], [zones, go, lang, setLang, theme, setTheme]);
 
   const modeChip = (
     <button className={`chip ${status?.mode === "ai" ? "ai" : "local"}`} onClick={() => go("settings")} title="AI engine settings">
-      <span className="dot" />{status?.mode === "ai" ? t("Claude AI") : t("Local engine")}
+      <span className="dot" />{status?.mode === "ai" ? t("Gemini AI") : t("Local engine")}
     </button>
   );
 

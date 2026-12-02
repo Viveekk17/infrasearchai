@@ -239,7 +239,7 @@ export default function Valuate({ zones, status, initialZone }: { zones: Zone[];
                 )}
                 <div style={{ display: "flex", gap: 12, marginTop: 16, flexWrap: "wrap", alignItems: "center" }}>
                   <Magnetic disabled={!files.length || scanning} onClick={analyze}><Icon name="spark" size={18} />{scanning ? "Scanning…" : scan ? "Re-scan photos" : "Analyse photos"}</Magnetic>
-                  <span className="dim">Engine: {status?.mode === "ai" ? `Claude (${status.model}), local engine as fallback` : "built-in local vision"}</span>
+                  <span className="dim">Engine: {status?.mode === "ai" ? `Gemini (${status.model}), local engine as fallback` : "built-in local vision"}</span>
                 </div>
               </div>
               <div className="card spot">
@@ -256,7 +256,7 @@ export default function Valuate({ zones, status, initialZone }: { zones: Zone[];
                 {scan && (
                   <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
                     <div style={{ marginBottom: 6 }}>
-                      <span className={`chip ${scan.result.engine === "claude" ? "ai" : "local"}`}><span className="dot" />{scan.result.engine === "claude" ? "Claude vision" : "Local vision engine"} · {Math.round(scan.result.confidence * 100)}% confident</span>
+                      <span className={`chip ${scan.result.engine === "gemini" ? "ai" : "local"}`}><span className="dot" />{scan.result.engine === "gemini" ? "Gemini vision" : "Local vision engine"} · {Math.round(scan.result.confidence * 100)}% confident</span>
                     </div>
                     {[
                       ["Detected type", PTYPE_LABEL[scan.result.ptype]],
@@ -320,7 +320,7 @@ export default function Valuate({ zones, status, initialZone }: { zones: Zone[];
                   {live && <span className="dim num">₹{inr(live.rate)}/sq ft</span>}
                 </div>
                 {live && <Band p10={live.value.p10} p50={live.value.p50} p90={live.value.p90} />}
-                <p className="dim" style={{ margin: "10px 0 14px" }}>Updates as you type. The final valuation adds the advisor note{status?.mode === "ai" ? " from Claude" : ""}.</p>
+                <p className="dim" style={{ margin: "10px 0 14px" }}>Updates as you type. The final valuation adds the advisor note{status?.mode === "ai" ? " from Gemini" : ""}.</p>
                 <div className="tagline"><span>Zone</span><b>{useCoords ? `nearest to ${coords.lat}, ${coords.lon}` : z.name}</b></div>
                 <div className="tagline"><span>Photos analysed</span><b>{scan ? `${files.length} · ${scan.result.engine}` : "none"}</b></div>
                 <div className="tagline"><span>Methods</span><b>{ptype === "plot" ? "AI + comparables" : "AI + comparables + cost + income"}</b></div>
@@ -367,7 +367,7 @@ function Result({ v, series, onReport, onNew }: { v: Valuation; series: SeriesOu
             <div className="mute num" style={{ marginTop: 8 }}>₹{inr(v.rate)} per sq ft · {inr(Number(v.inputs.area_sqft))} sq ft{v.distance_km != null ? ` · ${v.distance_km} km from zone centre` : ""}</div>
             <Band p10={v.value.p10} p50={v.value.p50} p90={v.value.p90} />
             <motion.div className="advisor" style={{ marginTop: 18 }} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.3 }}>
-              <div className="card-head" style={{ marginBottom: 6 }}><b>Advisor note</b><span className={`chip ${v.advisor.engine === "claude" ? "ai" : "local"}`}><span className="dot" />{v.advisor.engine === "claude" ? "Written by Claude" : "Local engine"}</span></div>
+              <div className="card-head" style={{ marginBottom: 6 }}><b>Advisor note</b><span className={`chip ${v.advisor.engine === "gemini" ? "ai" : "local"}`}><span className="dot" />{v.advisor.engine === "gemini" ? "Written by Gemini" : "Local engine"}</span></div>
               <p style={{ margin: "0 0 8px" }}>{v.advisor.summary}</p>
               <p className="mr mute" style={{ margin: "0 0 10px" }}>{v.advisor.summary_mr}</p>
               <div className="grid g2" style={{ gap: 10 }}>

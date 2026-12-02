@@ -23,7 +23,7 @@ const MR: Record<string, string> = {
   "Back": "मागे",
   "Most likely value": "संभाव्य मूल्य",
   "Local engine": "स्थानिक इंजिन",
-  "Claude AI": "Claude AI",
+  "Gemini AI": "Gemini AI",
   "Time machine": "टाइम मशीन",
   "today": "आज",
   "history": "इतिहास",

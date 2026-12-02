@@ -1,7 +1,6 @@
 """NashikVal AI - FastAPI application."""
 from __future__ import annotations
 
-import json
 import logging
 from contextlib import asynccontextmanager
 from typing import Literal
@@ -36,7 +35,7 @@ PType = Literal["shed", "plot", "flat", "building"]
 
 def _status() -> dict:
     key = config.get_api_key()
-    return {"mode": "ai" if key else "local", "model": config.CLAUDE_MODEL if key else None,
+    return {"mode": "ai" if key else "local", "model": config.GEMINI_MODEL if key else None,
             "key_masked": config.mask(key), "key_source": config.key_source()}
 
 
@@ -129,7 +128,7 @@ async def analyze(photos: list[UploadFile] = File(...), declared_type: str | Non
     else:
         result = agg
         if engine != "local" and config.get_api_key():
-            result["fallback_reason"] = "Claude was unavailable; the local engine was used"
+            result["fallback_reason"] = "Gemini was unavailable; the local engine was used"
     return {"result": result, "images": per, **_status()}
 
 

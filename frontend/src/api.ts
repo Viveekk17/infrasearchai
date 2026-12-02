@@ -13,7 +13,7 @@ export interface Zone {
 export interface Status { mode: "ai" | "local"; model: string | null; key_masked: string | null; key_source: string | null; message?: string }
 export interface Detection { label: string; conf: number; box: number[]; image_index?: number }
 export interface VisionResult {
-  engine: "local" | "claude"; ptype: PType; ptype_probs?: Record<string, number>; ptype_confidence?: number;
+  engine: "local" | "gemini"; ptype: PType; ptype_probs?: Record<string, number>; ptype_confidence?: number;
   construction: string; condition: number; floors_est: number; age_band: string | null;
   roof_type?: string; facade?: string; defects?: string[]; observations: string[];
   quality_issues: string[]; authenticity_concerns?: string[]; gps: { lat: number; lon: number } | null;
