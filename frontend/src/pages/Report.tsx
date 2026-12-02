@@ -41,7 +41,7 @@ export default function Report({ v, series, photo, onClose }: { v: Valuation; se
             ["Area", `${inr(Number(v.inputs.area_sqft))} sq ft`], ["Land area", `${inr(Number(v.inputs.land_area_sqft))} sq ft`],
             ["Age", `${v.inputs.age} years`], ["Construction", CONSTRUCTION_LABEL[String(v.inputs.construction)] ?? v.inputs.construction],
             ["Condition score", `${v.inputs.condition} / 5`], ["Road width", `${v.inputs.road_width_m} m`],
-            ["Photo analysis", v.vision ? `${v.vision.engine === "claude" ? "Claude vision" : "Local vision engine"}` : "No photos"],
+            ["Photo analysis", v.vision ? `${v.vision.engine === "gemini" ? "Gemini vision" : "Local vision engine"}` : "No photos"],
           ].map(([k, val]) => <tr key={k}><td style={{ width: "40%", color: "#5d5466" }}>{k}</td><td>{val}</td></tr>)}
         </tbody></table>
 

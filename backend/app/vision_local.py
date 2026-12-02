@@ -95,7 +95,6 @@ def analyze_one(data: bytes) -> dict:
 
     gy = np.abs(np.diff(gray, axis=0))[:, :-1]
     gx = np.abs(np.diff(gray, axis=1))[:-1, :]
-    horiz_energy, vert_energy = float(gy.mean()), float(gx.mean())
     edge_density = float(((gx + gy) > 0.12).mean())
 
     structure = ~sky & ~veg

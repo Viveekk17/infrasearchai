@@ -123,14 +123,41 @@ export default function Pulse({ zones, go }: { zones: Zone[]; go: (page: string,
       <div className="page-head">
         <div>
           <h1>Nashik, <span className="grad-text">in real time.</span></h1>
-          <p>A drone flight over the real city: actual terrain, rivers, highways and the Sahyadri hills, with each zone's price rising as a glass tower. Press play to watch prices grow from 2016 to 2031, or drag the time machine.</p>
         </div>
         <TypeSeg value={ptype} onChange={setPtype} />
       </div>
 
-      <div className="atlas-wrap">
+      <AnimatePresence mode="wait">
+        {z && (
+          <motion.div key={z.id + ptype} className="zone-bar glass" initial={{ opacity: 0, y: -12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }}
+            transition={{ type: "spring", stiffness: 260, damping: 26 }}>
+            <div className="zb-name">
+              <div className="dim" style={{ fontWeight: 700 }}>{z.kind === "industrial" ? "Industrial estate" : z.kind === "mixed" ? "Mixed use" : "Residential"}</div>
+              <h2>{z.name}</h2>
+              <div className="mr mute">{z.name_mr}</div>
+            </div>
+            {zt ? (
+              <>
+                <div className="zb-price">
+                  <div className="zb-rate"><DigitRoll text={`₹${inr(rates[z.id] ?? zt.rate)}`} /></div>
+                  <div className="dim">{PTYPE_LABEL[ptype]} · per sq ft · {year}</div>
+                </div>
+                <div className="kpi"><b className={zt.yoy_pct >= 0 ? "up" : "down"} style={{ fontSize: 20 }}>{zt.yoy_pct > 0 ? "+" : ""}{zt.yoy_pct}%</b><span>last 12 months</span></div>
+                <div className="kpi"><b style={{ color: "var(--saf-ink)", fontSize: 20 }}>{zt.growth_fore_pct}%</b><span>a year to 2031</span></div>
+                <div className="zb-spark">{series && <Sparkline s={series} h={52} />}<span className="dim">{z.character}</span></div>
+              </>
+            ) : <p className="dim zb-spark" style={{ margin: 0 }}>{PTYPE_LABEL[ptype]} is not valued here (not zoned for it).</p>}
+            <div className="zb-actions">
+              <Magnetic onClick={() => go("valuate", z.id)}>{t("Start a valuation")} <Icon name="arrow" size={16} /></Magnetic>
+              <button className="btn" onClick={() => go("explore", z.id)}>Explore</button>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      <div className="atlas-wrap with-bar">
         <div className="atlas halo">
-          <Atlas zones={zones} rates={rates} today={today} max={max} selected={sel} onSelect={setSel} future={year > TODAY} reserveRight={372} />
+          <Atlas zones={zones} rates={rates} today={today} max={max} selected={sel} onSelect={setSel} future={year > TODAY} />
           <div className="atlas-hud">
             <div className="hud-tl">
               <span className="legend-chip"><i style={{ background: "linear-gradient(var(--c-teal), var(--teal-d))" }} />price in {year}</span>
@@ -142,34 +169,6 @@ export default function Pulse({ zones, go }: { zones: Zone[]; go: (page: string,
           </div>
         </div>
 
-        <AnimatePresence mode="wait">
-          {z && (
-            <motion.div key={z.id + ptype} className="zone-card glass spot" initial={{ opacity: 0, x: 24, scale: 0.98 }} animate={{ opacity: 1, x: 0, scale: 1 }} exit={{ opacity: 0, x: 16 }}
-              transition={{ type: "spring", stiffness: 260, damping: 26 }}>
-              <div className="dim" style={{ fontWeight: 700 }}>{z.kind === "industrial" ? "Industrial estate" : z.kind === "mixed" ? "Mixed use" : "Residential"}</div>
-              <h2 style={{ marginTop: 4 }}>{z.name}</h2>
-              <div className="mr mute">{z.name_mr}</div>
-              {zt ? (
-                <>
-                  <div style={{ margin: "14px 0 2px", font: "800 38px/1 var(--display)", letterSpacing: "-0.03em" }}>
-                    <DigitRoll text={`₹${inr(rates[z.id] ?? zt.rate)}`} />
-                  </div>
-                  <div className="dim">{PTYPE_LABEL[ptype]} · per sq ft · {year}</div>
-                  <div className="grid g2" style={{ gap: 10, margin: "14px 0" }}>
-                    <div className="kpi"><b className={zt.yoy_pct >= 0 ? "up" : "down"} style={{ fontSize: 20 }}>{zt.yoy_pct > 0 ? "+" : ""}{zt.yoy_pct}%</b><span>last 12 months</span></div>
-                    <div className="kpi"><b style={{ color: "var(--saf-ink)", fontSize: 20 }}>{zt.growth_fore_pct}%</b><span>a year to 2031</span></div>
-                  </div>
-                  {series && <Sparkline s={series} />}
-                </>
-              ) : <p className="dim" style={{ marginTop: 12 }}>{PTYPE_LABEL[ptype]} is not valued here (not zoned for it).</p>}
-              <p className="mute" style={{ margin: "12px 0 14px", fontSize: 14 }}>{z.character}</p>
-              <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-                <Magnetic onClick={() => go("valuate", z.id)}>{t("Start a valuation")} <Icon name="arrow" size={16} /></Magnetic>
-                <button className="btn" onClick={() => go("explore", z.id)}>Explore</button>
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
       </div>
 
       <div className="grid g2" style={{ marginTop: 18 }}>

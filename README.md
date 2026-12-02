@@ -62,18 +62,18 @@ cd backend/tools
 
 ## Two engines: works with or without an API key
 
-| | Local engine (default, no key) | Claude (when a key is set) |
+| | Local engine (default, no key) | Google Gemini (when a key is set) |
 |---|---|---|
-| Photo analysis | Classical computer vision: type, construction, condition 1–5, floors from facade rhythm, rust and damp detection, EXIF GPS, quality checks, mixed-photo check | Claude vision: the same fields plus defects, roof and facade, age band, detection boxes, stock or edited photo checks |
+| Photo analysis | Classical computer vision: type, construction, condition 1–5, floors from facade rhythm, rust and damp detection, EXIF GPS, quality checks, mixed-photo check | Gemini vision: the same fields plus defects, roof and facade, age band, detection boxes, stock or edited photo checks |
 | Valuation | Gradient-boosted quantile models (P10/P50/P90), comparables, cost and income approaches | Same, always local |
-| Advisor note | Rule-based, English + Marathi | Written by Claude, English + Marathi |
+| Advisor note | Rule-based, English + Marathi | Written by Gemini, English + Marathi |
 
 There are two ways to add a key:
 
 1. Paste it in **Settings** in the app. It is verified, then saved to `backend/data/settings.json` with mode 600.
-2. Or put `ANTHROPIC_API_KEY=` in `backend/.env`.
+2. Or put `GEMINI_API_KEY=` in `backend/.env` (`GOOGLE_API_KEY` also works). Keys come from [Google AI Studio](https://aistudio.google.com/apikey).
 
-If the key is missing, invalid or the network is down, or Claude declines a request, the app silently uses the local engine, so nothing breaks. The model is set with `NASHIKVAL_CLAUDE_MODEL` (default `claude-opus-5-5`).
+If the key is missing, invalid, out of quota or the network is down, or Gemini blocks a request, the app silently uses the local engine, so nothing breaks. The model is set with `NASHIKVAL_GEMINI_MODEL` (default `gemini-3.8-flash`).
 
 ## What is inside
 
@@ -83,7 +83,7 @@ backend/app/
   data_gen.py      seed dataset (synthetic, ~10k records 2016-2026) - replace with real data
   ml.py            Ridge vs Random Forest vs Gradient Boosting comparison + quantile models + factor waterfall
   vision_local.py  built-in image engine (Pillow + NumPy)
-  ai_engine.py     optional Claude vision + advisor, with automatic fallback
+  ai_engine.py     optional Google Gemini vision + advisor, with automatic fallback
   valuation.py     AI ensemble + sales comparison + cost + income, risk flags, outlook
   forecast.py      constant-quality price index and 5-year bear/base/bull forecasts
   main.py          FastAPI routes; serves the built UI

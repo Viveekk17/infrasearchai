@@ -2,7 +2,7 @@
 
 The key is resolved in this order:
   1. a key saved from the Settings screen (data/settings.json, chmod 600)
-  2. ANTHROPIC_API_KEY in the environment or backend/.env
+  2. GEMINI_API_KEY (or GOOGLE_API_KEY) in the environment or backend/.env
 If neither exists, every feature runs on the local engine.
 """
 from __future__ import annotations
@@ -38,7 +38,13 @@ def _load_dotenv() -> None:
 
 _load_dotenv()
 
-CLAUDE_MODEL = os.environ.get("NASHIKVAL_CLAUDE_MODEL", "claude-opus-5-5")
+GEMINI_MODEL = os.environ.get("NASHIKVAL_GEMINI_MODEL", "").strip() or "gemini-3.8-flash"
+ENV_KEYS = ("GEMINI_API_KEY", "GOOGLE_API_KEY")
+SETTINGS_KEY = "gemini_api_key"
+
+
+def _env_key() -> str:
+    return next((os.environ[k].strip() for k in ENV_KEYS if os.environ.get(k, "").strip()), "")
 
 
 def _read_settings() -> dict:
@@ -50,15 +56,15 @@ def _read_settings() -> dict:
 
 def get_api_key() -> str | None:
     with _lock:
-        key = _read_settings().get("anthropic_api_key") or os.environ.get("ANTHROPIC_API_KEY", "")
+        key = _read_settings().get(SETTINGS_KEY) or _env_key()
     key = (key or "").strip()
     return key or None
 
 
 def key_source() -> str | None:
-    if _read_settings().get("anthropic_api_key"):
+    if _read_settings().get(SETTINGS_KEY):
         return "settings"
-    if os.environ.get("ANTHROPIC_API_KEY", "").strip():
+    if _env_key():
         return "environment"
     return None
 
@@ -67,9 +73,10 @@ def save_api_key(key: str | None) -> None:
     with _lock:
         s = _read_settings()
         if key:
-            s["anthropic_api_key"] = key.strip()
+            s[SETTINGS_KEY] = key.strip()
         else:
-            s.pop("anthropic_api_key", None)
+            s.pop(SETTINGS_KEY, None)
+        s.pop("anthropic_api_key", None)  # legacy key slot from an earlier build
         SETTINGS_FILE.write_text(json.dumps(s, indent=2))
         try:
             os.chmod(SETTINGS_FILE, 0o600)
